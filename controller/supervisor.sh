@@ -8,6 +8,8 @@ while :; do
     while kill -0 "$child" 2>/dev/null; do
         now=$(date +%s)
         last=$(cat /tmp/paperclip-heartbeat 2>/dev/null)
+        # A read that races a non-atomic write sees an empty file; retry once.
+        if [ -z "$last" ]; then sleep 1; last=$(cat /tmp/paperclip-heartbeat 2>/dev/null); fi
         case "$last" in ''|*[!0-9]*) last=0;; esac
         test "$last" -ge "$started" || last=0
         if { test "$last" -gt 0 && test $((now-last)) -gt 45; } || { test "$last" = 0 && test $((now-started)) -gt 180; }; then

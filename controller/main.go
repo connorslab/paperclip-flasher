@@ -648,7 +648,7 @@ func main() {
 			go func() {
 				for {
 					c.fans(100)
-					_ = os.WriteFile("/tmp/paperclip-heartbeat", []byte(strconv.FormatInt(time.Now().Unix(), 10)), 0600)
+					_ = writeHeartbeat(heartbeatPath, time.Now())
 					time.Sleep(3 * time.Second)
 				}
 			}()
@@ -726,7 +726,7 @@ func main() {
 	go func() {
 		for {
 			c.safety()
-			_ = os.WriteFile("/tmp/paperclip-heartbeat", []byte(strconv.FormatInt(time.Now().Unix(), 10)), 0600)
+			_ = writeHeartbeat(heartbeatPath, time.Now())
 			time.Sleep(3 * time.Second)
 		}
 	}()
